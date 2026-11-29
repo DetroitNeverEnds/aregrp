@@ -20,7 +20,7 @@ const meta = {
     argTypes: {
         variant: {
             control: 'select',
-            options: ['primary', 'outlined', 'secondary', 'flat'],
+            options: ['primary', 'outlined', 'secondary', 'flat', 'yellow'],
             description: 'Тип кнопки (определяет визуальный стиль)',
         },
         size: {

@@ -151,4 +151,21 @@
             color: $gray-100;
         }
     }
+
+    &--yellow {
+        &--light {
+            background: $primary-yellow;
+            color: $primary-1000;
+            font-weight: 600;
+
+            &:hover:not(:disabled) {
+                background: #f2bd1f;
+            }
+
+            &:active:not(:disabled),
+            &:focus:active:not(:disabled) {
+                background: #dca80d;
+            }
+        }
+    }
 }

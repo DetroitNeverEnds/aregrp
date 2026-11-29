@@ -1,3 +1,6 @@
+/* Насколько карточка фильтра наезжает на низ hero: 48 + 24 по шкале отступов */
+$mobile-overlap: 72px;
+
 .welcome {
     z-index: -1;
     position: relative;
@@ -12,8 +15,8 @@
     }
 
     @include mobile-only {
-        margin-bottom: -72px;
-        padding: 24px $main-content-padding-mobile calc(40px + 72px);
+        margin-bottom: -$mobile-overlap;
+        padding: 24px $main-content-padding-mobile calc(24px + #{$mobile-overlap});
     }
 
     &__logo {
@@ -35,8 +38,9 @@
         &__description {
             max-width: 636px;
 
+            // доля колонки, а не фикс: на узких экранах текст не наезжает на небоскрёб
             @include mobile-only {
-                max-width: 245px;
+                max-width: 70%;
             }
         }
 
@@ -69,11 +73,11 @@
         right: 0;
 
         @include mobile-only {
-            width: 450px;
+            width: 115%;
             height: auto;
             position: absolute;
-            top: -20px;
-            right: -194px;
+            top: -24px;
+            right: -50%;
             z-index: -1;
         }
     }
