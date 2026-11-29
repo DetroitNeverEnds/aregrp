@@ -122,6 +122,12 @@
 }
 
 .panoramaButton {
+    /* иконка 360 по макету крупнее стандартной кнопочной */
+    > span:first-child {
+        width: 32px;
+        height: 32px;
+    }
+
     &__divider {
         display: inline-block;
         width: 1px;

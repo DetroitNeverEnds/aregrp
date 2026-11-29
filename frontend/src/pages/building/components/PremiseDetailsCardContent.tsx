@@ -176,6 +176,7 @@ export const PremiseDetailsCardContent = ({
                     onClick={() => setPanoramaOpen(true)}
                     width="max"
                     icon="panorama-360"
+                    className={styles.panoramaButton}
                     title={t('pages.building.viewPremisePanorama')}
                 >
                     <span className={styles.panoramaButton__divider} />
