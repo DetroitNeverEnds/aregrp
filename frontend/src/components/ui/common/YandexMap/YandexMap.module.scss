@@ -41,14 +41,14 @@
     @include mobile-only {
         right: 16px;
         justify-content: center;
-        padding: 12px 16px;
+        padding: 12px;
         background-color: $primary-800;
         color: $gray-0;
         text-align: center;
 
         // Text задаёт размер и вес на своём классе — перебиваем у потомка
         > * {
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
         }
     }

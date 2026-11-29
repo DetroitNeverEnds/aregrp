@@ -16,7 +16,6 @@ import { TextInput } from '@/components/ui/common/input/TextInput';
 import { useFilterSearchParams } from '@/components/ui/forms/ObjectsFilter/useFilterSearchParams';
 import type { PremiseFilterParams } from '@/api';
 import breakpointStyles from '@/styles/breakpoint-utilities.module.scss';
-import Container from '@/components/ui/layout/Container';
 
 type ObjectsFilterProps = {
     defaultValues?: PremiseFilterParams;
@@ -125,8 +124,10 @@ export const ObjectsFilterWrapper = ({ defaultValues }: ObjectsFilterProps) => {
                 </Button>
             </Flex>
 
-            <Container
-                gap="secondary"
+            <Flex
+                align="start"
+                fullWidth
+                gap={16}
                 className={classNames(styles.filterBody, breakpointStyles.mobileOnly)}
             >
                 <Controller
@@ -237,7 +238,7 @@ export const ObjectsFilterWrapper = ({ defaultValues }: ObjectsFilterProps) => {
                 <Button type="submit" variant="primary" size="lg" icon="search" width="max">
                     {t('components.objectFilter.searchObjects')}
                 </Button>
-            </Container>
+            </Flex>
         </Form>
     );
 };
