@@ -171,12 +171,14 @@ export const PremiseDetailsCardContent = ({
             )}
             {hasPremisePanoramas && (
                 <Button
-                    variant="outlined"
+                    variant="yellow"
                     size="md"
                     onClick={() => setPanoramaOpen(true)}
                     width="max"
                     icon="panorama-360"
+                    title={t('pages.building.viewPremisePanorama')}
                 >
+                    <span className={styles.panoramaButton__divider} />
                     {t('pages.building.viewPremisePanorama')}
                 </Button>
             )}

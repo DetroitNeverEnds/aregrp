@@ -5,7 +5,7 @@ import styles from './Button.module.scss';
 import { Icon, type IconName } from '@/components/ui/common/Icon';
 import { type ColorVariant } from '@/components/ui/common/types/colors';
 
-export type ButtonVariant = 'primary' | 'outlined' | 'secondary' | 'flat';
+export type ButtonVariant = 'primary' | 'outlined' | 'secondary' | 'flat' | 'yellow';
 export type ButtonTheme = 'light' | 'dark';
 export type ButtonSize = 'lg' | 'md' | 'tiny';
 export type ButtonWidth = 'auto' | 'max';
