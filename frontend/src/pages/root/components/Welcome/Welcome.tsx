@@ -38,10 +38,10 @@ export const Welcome: React.FC = () => {
             </Flex>
             <Flex
                 align="start"
-                gap={20}
+                gap={24}
                 className={classNames(styles.welcome, breakpointStyles.mobileOnly)}
             >
-                <Flex gap={14} align="start" fullWidth>
+                <Flex gap={12} align="start" fullWidth>
                     <RowAreLogo className={styles.welcome__logo__icon__row} />
                     <RowGroupLogo className={styles.welcome__logo__icon__row} />
                 </Flex>

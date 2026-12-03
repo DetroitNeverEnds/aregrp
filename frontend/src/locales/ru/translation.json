@@ -271,7 +271,7 @@
             },
             "floor": "Этаж",
             "book": "Забронировать",
-            "viewBuildingPanorama": "3D-тур здания",
+            "viewBuildingPanorama": "Обзор здания 360°",
             "viewPremisePanorama": "Обзор помещения 360°",
             "authToBook": {
                 "auth": "Авторизуйтесь",
