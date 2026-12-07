@@ -16,6 +16,7 @@ import { Divider } from '@/components/ui/common/Divider';
 import { FeedbackFormRow } from '@/components/ui/layout/FeedbackFormRow';
 import { usePremises } from '@/queries/premises';
 import { Welcome } from './components/Welcome';
+import { MortgageCalculator } from './components/MortgageCalculator';
 import { VerticalMainContainer } from '@/components/ui/layout/VerticalMainContainer';
 import { CardContainer } from '@/components/ui/layout/CardsContainer/CardContainer';
 import { OfficeCard } from '@/components/ui/cards/OfficeCard';
@@ -60,6 +61,9 @@ export const Root = () => {
             <VerticalMainContainer>
                 {/* Map and default buildings */}
                 <ObjectsFilter />
+
+                {/* Mortgage calculator */}
+                <MortgageCalculator />
                 <Container justify="center" align="center">
                     <>
                         <Flex
