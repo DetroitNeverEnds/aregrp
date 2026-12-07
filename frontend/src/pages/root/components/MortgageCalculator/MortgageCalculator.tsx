@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Flex } from '@/components/ui/common/Flex';
 import Text from '@/components/ui/common/Text';
 import { Divider } from '@/components/ui/common/Divider';
+import { Tabs } from '@/components/ui/common/Tabs';
 import Container from '@/components/ui/layout/Container';
 import breakpointStyles from '@/styles/breakpoint-utilities.module.scss';
 import { formatRubles } from '@/pages/building/components/formatRubles';
@@ -10,7 +11,21 @@ import { calcMortgage, MONTHLY_RENT_FORECAST } from './calcMortgage';
 import styles from './MortgageCalculator.module.scss';
 
 const yearsPlural = new Intl.PluralRules('ru-RU');
-const YEAR_FORMS: Record<string, string> = { one: 'год', few: 'года', many: 'лет', other: 'лет' };
+const YEAR_FORMS: Record<string, string> = {
+    one: 'год',
+    few: 'года',
+    many: 'лет',
+    other: 'лет',
+};
+
+/** Рассрочка ARE: 0% годовых, фиксированные сроки, взнос от 30% */
+const INSTALLMENT_TERMS = [3, 6, 12];
+const INSTALLMENT_MIN_DOWN_PERCENT = 30;
+
+const TABS = [
+    { value: 'credit', label: 'Кредит' },
+    { value: 'installment', label: 'Рассрочка' },
+];
 
 type SliderRowProps = {
     label: string;
@@ -58,31 +73,47 @@ const ResultRow = ({ label, value }: { label: string; value: string }) => (
 );
 
 export const MortgageCalculator = () => {
+    const [tab, setTab] = useState('credit');
     const [price, setPrice] = useState(3_000_000);
+
     const [downPaymentPercent, setDownPaymentPercent] = useState(20);
     const [years, setYears] = useState(14);
     const [ratePercent, setRatePercent] = useState(18);
 
-    const result = calcMortgage({ price, downPaymentPercent, years, ratePercent });
+    const [installmentDownPercent, setInstallmentDownPercent] = useState(50);
+    const [installmentMonths, setInstallmentMonths] = useState(6);
+
+    const isCredit = tab === 'credit';
+
+    const result = isCredit
+        ? calcMortgage({ price, downPaymentPercent, years, ratePercent })
+        : calcMortgage({
+              price,
+              downPaymentPercent: installmentDownPercent,
+              years: installmentMonths / 12,
+              ratePercent: 0,
+          });
 
     return (
         <Container gap="secondary" className={styles.section}>
             <Flex align="start" gap={12} fullWidth>
                 <Text variant="18-reg" color="gray-50" className={breakpointStyles.desktopOnly}>
-                    Ипотека
+                    Ипотека и рассрочка
                 </Text>
                 <Text variant="14-reg" color="gray-50" className={breakpointStyles.mobileOnly}>
-                    Ипотека
+                    Ипотека и рассрочка
                 </Text>
                 <Text variant="h2" color="primary-900">
                     Калькулятор покупки офиса
                 </Text>
             </Flex>
 
-            <Flex className={styles.calculator} fullWidth>
+            <Flex className={styles.calculator} fullWidth gap={20} align="start">
+                <Tabs value={tab} onChange={setTab} tabs={TABS} />
+
                 <div className={styles.grid}>
                     <Flex
-                        gap={20}
+                        gap={16}
                         fullWidth
                         align="start"
                         justify="between"
@@ -97,33 +128,75 @@ export const MortgageCalculator = () => {
                             step={100_000}
                             onChange={setPrice}
                         />
-                        <SliderRow
-                            label="Первоначальный взнос"
-                            value={downPaymentPercent}
-                            displayValue={`${downPaymentPercent}%`}
-                            min={0}
-                            max={90}
-                            step={1}
-                            onChange={setDownPaymentPercent}
-                        />
-                        <SliderRow
-                            label="Срок кредита"
-                            value={years}
-                            displayValue={`${years} ${YEAR_FORMS[yearsPlural.select(years)]}`}
-                            min={1}
-                            max={30}
-                            step={1}
-                            onChange={setYears}
-                        />
-                        <SliderRow
-                            label="Ставка (пример, % годовых)"
-                            value={ratePercent}
-                            displayValue={`${ratePercent.toLocaleString('ru-RU')}%`}
-                            min={1}
-                            max={30}
-                            step={0.1}
-                            onChange={setRatePercent}
-                        />
+
+                        {isCredit ? (
+                            <>
+                                <SliderRow
+                                    label="Первоначальный взнос"
+                                    value={downPaymentPercent}
+                                    displayValue={`${downPaymentPercent}%`}
+                                    min={0}
+                                    max={90}
+                                    step={1}
+                                    onChange={setDownPaymentPercent}
+                                />
+                                <SliderRow
+                                    label="Срок кредита"
+                                    value={years}
+                                    displayValue={`${years} ${YEAR_FORMS[yearsPlural.select(years)]}`}
+                                    min={1}
+                                    max={30}
+                                    step={1}
+                                    onChange={setYears}
+                                />
+                                <SliderRow
+                                    label="Ставка (пример, % годовых)"
+                                    value={ratePercent}
+                                    displayValue={`${ratePercent.toLocaleString('ru-RU')}%`}
+                                    min={1}
+                                    max={30}
+                                    step={0.1}
+                                    onChange={setRatePercent}
+                                />
+                            </>
+                        ) : (
+                            <>
+                                <SliderRow
+                                    label={`Первоначальный взнос (от ${INSTALLMENT_MIN_DOWN_PERCENT}%)`}
+                                    value={installmentDownPercent}
+                                    displayValue={`${installmentDownPercent}%`}
+                                    min={INSTALLMENT_MIN_DOWN_PERCENT}
+                                    max={90}
+                                    step={1}
+                                    onChange={setInstallmentDownPercent}
+                                />
+                                <Flex gap={8} fullWidth align="start">
+                                    <Text variant="16-reg" color="gray-70">
+                                        Срок рассрочки
+                                    </Text>
+                                    <Flex direction="row" gap={8} className={styles.terms}>
+                                        {INSTALLMENT_TERMS.map(months => (
+                                            <button
+                                                key={months}
+                                                type="button"
+                                                className={
+                                                    months === installmentMonths
+                                                        ? `${styles.term} ${styles['term--selected']}`
+                                                        : styles.term
+                                                }
+                                                aria-pressed={months === installmentMonths}
+                                                onClick={() => setInstallmentMonths(months)}
+                                            >
+                                                {months} мес
+                                            </button>
+                                        ))}
+                                    </Flex>
+                                </Flex>
+                                <Text variant="14-reg" color="gray-50">
+                                    Рассрочка от ARE GROUP без процентов и переплаты.
+                                </Text>
+                            </>
+                        )}
                     </Flex>
 
                     <Flex className={styles.result} gap={12} fullWidth align="start">
@@ -140,12 +213,14 @@ export const MortgageCalculator = () => {
                                 value={formatRubles(Math.round(result.downPayment))}
                             />
                             <ResultRow
-                                label="Сумма кредита"
+                                label={isCredit ? 'Сумма кредита' : 'Сумма рассрочки'}
                                 value={formatRubles(Math.round(result.loan))}
                             />
                             <ResultRow
                                 label="Переплата по процентам"
-                                value={formatRubles(Math.round(result.overpayment))}
+                                value={
+                                    isCredit ? formatRubles(Math.round(result.overpayment)) : '0 ₽'
+                                }
                             />
                         </Flex>
 

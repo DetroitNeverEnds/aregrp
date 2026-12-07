@@ -16,6 +16,20 @@ describe('calcMortgage', () => {
         expect(Math.round(r.monthlySurcharge)).toBe(9_215);
     });
 
+    it('рассрочка ARE 0%: делит остаток на число месяцев', () => {
+        // 3 000 000 ₽, взнос 50%, 6 месяцев → 1 500 000 ₽ взнос и 250 000 ₽ в месяц
+        const r = calcMortgage({
+            price: 3_000_000,
+            downPaymentPercent: 50,
+            years: 6 / 12,
+            ratePercent: 0,
+        });
+
+        expect(r.downPayment).toBe(1_500_000);
+        expect(r.monthlyPayment).toBe(250_000);
+        expect(r.overpayment).toBe(0);
+    });
+
     it('при нулевой ставке делит сумму кредита на срок', () => {
         const r = calcMortgage({
             price: 1_200_000,

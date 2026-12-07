@@ -38,6 +38,28 @@
     height: 100%;
 }
 
+.terms {
+    flex-wrap: wrap;
+}
+
+.term {
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid $gray-20;
+    background: transparent;
+    color: $gray-70;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: $font-weight-medium;
+    cursor: pointer;
+
+    &--selected {
+        border-color: $primary-yellow;
+        background: $primary-yellow;
+        color: $gray-100;
+    }
+}
+
 .result {
     background-color: $gray-10;
     border-radius: $border-radius-l;
