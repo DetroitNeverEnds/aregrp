@@ -87,13 +87,13 @@ export const Root = () => {
                             fullWidth
                             className={breakpointStyles.mobileOnly}
                         >
-                            <Text variant="18-reg" color="gray-50">
+                            <Text variant="14-reg" color="gray-50">
                                 Расположение
                             </Text>
                             <Text variant="h2" color="primary-900">
                                 Наши бизнес-центры
                             </Text>
-                            <Text variant="20-reg" style={{ maxWidth: '520px' }}>
+                            <Text variant="16-reg">
                                 У нас широкий выбор офисов для выгодного инвестирования в
                                 коммерческую недвижимость
                             </Text>

@@ -4,6 +4,7 @@ import classNames from 'classnames';
 import Helmet from 'react-helmet';
 import { OfficeCard } from '@/components/ui/cards/OfficeCard';
 import { Button } from '@/components/ui/common/Button';
+import { PanoramaButton } from '@/components/ui/common/PanoramaButton';
 import { Card } from '@/components/ui/common/Card/Card';
 import { Flex } from '@/components/ui/common/Flex';
 import { Gallery } from '@/components/ui/common/Gallery/Gallery';
@@ -215,14 +216,11 @@ export const BuildingContent = ({ data: buildingInfo }: BuildingContentProps) =>
                                         Места общего пользования
                                     </Text>
                                     {hasPanoramas && (
-                                        <Button
-                                            variant="outlined"
-                                            size="md"
+                                        <PanoramaButton
                                             onClick={() => setBuildingPanoramaOpen(true)}
-                                            width="max"
                                         >
                                             {t('pages.building.viewBuildingPanorama')}
-                                        </Button>
+                                        </PanoramaButton>
                                     )}
                                     <Gallery
                                         media={buildingMedia}
@@ -370,14 +368,9 @@ export const BuildingContent = ({ data: buildingInfo }: BuildingContentProps) =>
                 <Flex gap={8} align="start">
                     <Text variant="20-med">Места общего пользования</Text>
                     {hasPanoramas && (
-                        <Button
-                            variant="outlined"
-                            size="md"
-                            onClick={() => setBuildingPanoramaOpen(true)}
-                            width="max"
-                        >
+                        <PanoramaButton onClick={() => setBuildingPanoramaOpen(true)}>
                             {t('pages.building.viewBuildingPanorama')}
-                        </Button>
+                        </PanoramaButton>
                     )}
                     <Gallery
                         media={buildingMedia}

@@ -15,6 +15,7 @@ import type { SaleType } from '@/api/handlers/types';
 import MedicalCrossIcon from '../medical-cross.svg?react';
 import { GenerateLinkModal } from '../GenerateLinkModal';
 import { PanoramaModal } from '@/components/ui/common/PanoramaModal';
+import { PanoramaButton } from '@/components/ui/common/PanoramaButton';
 import { Link } from '@/components/ui/common/Link';
 import { useLoginLink } from '@/lib/getAuthLink';
 import { useCreatePaymentMutation } from '@/mutations';
@@ -170,15 +171,9 @@ export const PremiseDetailsCardContent = ({
                 </Flex>
             )}
             {hasPremisePanoramas && (
-                <Button
-                    variant="outlined"
-                    size="md"
-                    onClick={() => setPanoramaOpen(true)}
-                    width="max"
-                    icon="panorama-360"
-                >
+                <PanoramaButton onClick={() => setPanoramaOpen(true)}>
                     {t('pages.building.viewPremisePanorama')}
-                </Button>
+                </PanoramaButton>
             )}
             <Gallery premise={premise} orientation="vertical" size="m" type="thumbs" />
 
